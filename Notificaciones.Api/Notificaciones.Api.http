@@ -1,0 +1,30 @@
+@notificacionesUrl = https://localhost:7153
+@serviceKey = pegar_clave_de_servicio
+
+### Enviar correo (llamada interna)
+POST {{notificacionesUrl}}/api/notificaciones/envios
+Content-Type: application/json
+X-Service-Key: {{serviceKey}}
+
+{
+  "para": "andresaldean11@gmail.com",
+  "asunto": "Prueba de notificación",
+  "plantilla": "ConfirmacionRegistro",
+  "datos": { "nombre": "Andres" }
+}
+
+### Simular latencia mayor al timeout (caso 14)
+POST {{notificacionesUrl}}/api/notificaciones/envios?delay=10000
+Content-Type: application/json
+X-Service-Key: {{serviceKey}}
+
+{
+  "para": "andresaldean11@gmail.com",
+  "asunto": "Prueba de timeout",
+  "plantilla": "ConfirmacionRegistro",
+  "datos": { "nombre": "Andres" }
+}
+
+### Historial de envíos
+GET {{notificacionesUrl}}/api/notificaciones/envios
+X-Service-Key: {{serviceKey}}

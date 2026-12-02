@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>AA01 - Autenticación distribuida</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 760px; margin: 50px auto; padding: 0 20px; }
+    a.boton { display: inline-block; padding: 12px 20px; background: #4285f4; color: white;
+              text-decoration: none; border-radius: 6px; font-weight: 600; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>AA01 - Autenticación y seguridad distribuida</h1>
+  <p>Esta página mínima solo existe para demostrar el flujo real de Google/OpenID Connect.</p>
+  <p><a class="boton" href="/api/auth/google-login">Ingresar con Google</a></p>
+  <h2>Endpoints útiles</h2>
+  <ul>
+    <li><code>/swagger/index.html</code> — documentación de Auth.Api</li>
+    <li><code>/api/auth/register</code> — registro de Cliente</li>
+    <li><code>/api/auth/login</code> — login local con JWT</li>
+    <li><code>/api/auth/forgot-password</code> — recuperación por correo real</li>
+    <li><code>/reset-password.html</code> — destino del enlace recibido por correo</li>
+  </ul>
+</body>
+</html>

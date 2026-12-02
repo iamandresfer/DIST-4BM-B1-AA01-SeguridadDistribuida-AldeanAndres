@@ -1,0 +1,21 @@
+@usuariosUrl = https://localhost:7152
+@token = pegar_jwt_aqui
+
+### Perfil propio
+GET {{usuariosUrl}}/api/perfiles/me
+Authorization: Bearer {{token}}
+
+### Actualizar perfil propio
+PUT {{usuariosUrl}}/api/perfiles/me
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Andres Aldean Actualizado",
+  "telefono": "0987654321",
+  "ciudad": "Quito"
+}
+
+### Listar perfiles (Administrador)
+GET {{usuariosUrl}}/api/perfiles
+Authorization: Bearer {{token}}

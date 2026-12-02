@@ -1,0 +1,46 @@
+@authUrl = https://localhost:7151
+@correo = cliente1@ejemplo.com
+@token = pegar_jwt_aqui
+
+### Registro
+POST {{authUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Andres Aldean",
+  "correo": "{{correo}}",
+  "password": "Clave123*",
+  "confirmarPassword": "Clave123*"
+}
+
+### Login
+POST {{authUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "{{correo}}",
+  "password": "Clave123*"
+}
+
+### Olvidé mi contraseña
+POST {{authUrl}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "correo": "{{correo}}"
+}
+
+### Restablecer contraseña
+POST {{authUrl}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "correo": "{{correo}}",
+  "token": "pegar_token_del_correo",
+  "nuevaPassword": "Clave456*",
+  "confirmarPassword": "Clave456*"
+}
+
+### Listar usuarios (Administrador)
+GET {{authUrl}}/api/auth/usuarios
+Authorization: Bearer {{token}}
